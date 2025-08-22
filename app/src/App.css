@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Federant&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: 'Poppins', sans-serif;
+  background:repeating-linear-gradient(rgb(238, 205, 211),rgb(255, 169, 255));
+  color: #333;
+}
+
+:root {
+  --header-font: "Federant", serif;
+  --banner-font:"Bebas Neue", sans-serif;
+}
+/* Fixed Nav */
+.App .Fixed-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #333;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.App .Fixed-nav ul {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.App .Fixed-nav ul li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.App .Fixed-nav ul li .nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  font-size: 30px;
+}
+.App .Fixed-nav ul li .nav-link:hover {
+  background-color: #d6d5d5;
+  color: black;
+  transition: 0.2s all ease;
+  scale: 1.1;
+}
+
+/* Header */
+
+.Header img {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  margin: 5px;
+  user-select: none;
+  cursor: pointer;
+}
+.Header img:hover {
+  transform: scale(1.1);
+  transition: 0.2s all ease;
+}
+.Header h1 {
+  font-family: var(--header-font);
+  font-size: 24px;
+  color: #fdd2d9;
+  margin-left: 10px;
+}
+.Header h1:hover {
+  color: #333;
+  transition: 0.2s all ease;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.Header .SearchBar {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-right: 60px;
+}
+.Header .SearchBar input {
+  padding: 5px;
+  background-color: white;
+  border-radius: 2px;
+  outline: none;
+  font-size: 16px;
+  color: black;
+  height: 40px;
+  width: 260px;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 768px) {
+  .Header {
+    height: 200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .Header img {
+    height: 60px;
+    width: 60px;
+    position: relative;
+    bottom: 20px;
+  }
+  .Header h1 {
+    font-size: 20px;
+    display: none;
+  }
+  .Header .SearchBar {
+    padding-right: 120px;
+    text-align: center;
+  }
+}
+
+/* Sliding window */
+.slide-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  background-color: #333;
+  height: 70vh;
+}
+.slide-container .slide-container-image {
+  width: 100%;
+  height: 60vh;
+  border: none;
+  opacity:1;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.slide-container .slide-container-image:hover {
+  opacity: 0.8;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+  opacity: 0.9;
+}
+
+.slide-container .Slide-container-button {
+  position: absolute;
+  top: 92%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color:#000;
+  background-color: #007bff;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 20px;
+  width: 200px;
+  height: 50px; 
+  opacity: 0.6;
+}
+
+.slide-container .Slide-container-button:hover {
+  color:inherit;
+  transition: 0.2s all ease;
+  background-color: #0a65c6;
+  color: white;
+  opacity: 1;
+  text-shadow: 1px 1px 2px black;
+}
+.slide-container h1 {
+  position: absolute;
+  top: 70%;
+  left: 10%;
+  transform: translate(-50%, -50%);
+  font-size: 2.9rem;
+  text-shadow: 1px 1px 2px black;
+  font-family: var(--banner-font);
+  letter-spacing: 2px;
+  color: #fee6e6;
+  font-weight: 800;
+}
+.slide-container p {
+  position: absolute;
+  top: 80%;
+  left: 10%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px black;
+  letter-spacing: 1px;
+  font-weight: 500;
+  text-transform: uppercase;
+  
+}
+.slide-container h1:hover{
+  user-select: none;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: all 0.7s ease;
+}
+@media screen and (max-width: 787px) {
+  .slide-container {
+    height: 50vh;
+    background: transparent;
+  }
+  .slide-container .slide-container-image {
+    height: 100%;
+    width: 100vw;
+  }
+  .slide-container .slide-container-image:hover {
+    scale: 1.01;
+    transition: all 0.2s ease;
+    width: 100%;
+    opacity: 1;
+  }
+  .slide-container .slide-container-button {
+    font-size: 1.5rem;
+  }
+  .App .slide-container h1 {
+    font-size: 1.7rem;
+    top: 70%;
+    left: 50%;
+  }
+  .App .slide-container p {
+    font-size: 0.8rem;
+    top: 80%;
+    left: 50%; 
+  }
+ .slide-container .Slide-container-button{
+width: 50%;
+height:13%;
+  }
+}
